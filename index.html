@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BiblioClick, una biblioteca digital para descubrir y leer.">
+  <title>BiblioClick | Una puerta a otros mundos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="BiblioClick, inicio">
+      <span class="brand-mark">B</span>
+      <span>Biblio<span>Click</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Categorías">
+      <a href="#matematicas">Matemáticas</a>
+      <a href="#lengua">Lengua</a>
+      <a href="#literatura">Literatura</a>
+      <a href="#ciencias">Ciencias</a>
+      <a href="#historia">Historia</a>
+      <a href="#idiomas">Idiomas</a>
+    </nav>
+    <a class="nav-home" href="#inicio">Inicio</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">BIBLIOTECA DIGITAL</p>
+        <h1>Un mundo entero<br><em>entre páginas.</em></h1>
+        <p class="hero-copy">Explora, aprende y encuentra tu próxima lectura. Cada libro es una puerta a una nueva idea.</p>
+        <a class="primary-button" href="#catalogo">Explorar biblioteca <span>→</span></a>
+      </div>
+      <div class="hero-note"><span>✦</span> Lee a tu propio ritmo</div>
+    </section>
+
+    <section class="search-section" id="catalogo">
+      <div>
+        <p class="eyebrow dark">EL CATÁLOGO</p>
+        <h2>¿Qué te gustaría descubrir?</h2>
+      </div>
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar por título, autor o categoría..." autocomplete="off">
+        <kbd>BUSCAR</kbd>
+      </label>
+      <p class="search-hint" id="searchHint">Explora las seis áreas del conocimiento.</p>
+    </section>
+
+    <div id="catalogSections"></div>
+
+    <section class="discoveries">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">UNA LECTURA PARA TI</p><h2>Rincón de descubrimientos</h2></div>
+        <p>Historias e ideas que vale la pena conocer.</p>
+      </div>
+      <div class="book-grid" id="featuredGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">B</span><span>Biblio<span>Click</span></span></a>
+    <p>Hecha con curiosidad, paciencia y muchas ganas de aprender.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <section class="reader-overlay" id="readerOverlay" aria-hidden="true">
+    <div class="reader-shell">
+      <div class="reader-top">
+        <button class="back-button" id="closeReader">← Volver a la biblioteca</button>
+        <span class="reader-brand">BiblioClick <i>·</i> Lector digital</span>
+      </div>
+      <div class="reader-book-heading">
+        <div>
+          <p class="eyebrow dark" id="readerCategory">LECTURA</p>
+          <h2 id="readerTitle">Título del libro</h2>
+          <p id="readerAuthor" class="reader-author"></p>
+        </div>
+        <a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener">Fuente original ↗</a>
+      </div>
+      <div class="reader-frame-wrap">
+        <div class="reader-loading" id="readerLoading">
+          <div class="spinner"></div>
+          <p>Preparando el libro...</p>
+        </div>
+        <iframe id="bookFrame" title="Contenido del libro" loading="lazy"></iframe>
+      </div>
+      <p class="reader-footnote">El texto se consulta desde la biblioteca digital indicada en la ficha. Se necesita conexión a internet para cargarlo.</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
